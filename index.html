@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Absolute Beast PC Builder – India</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo">
+        <div class="logo-box"></div>
+        ABSOLUTE BEAST
+      </div>
+      <p class="sidebar-subtitle">
+        Step-by-step Indian PC builder with 3D case & RGB.
+      </p>
+    </div>
+    <ul class="steps" id="stepsList"></ul>
+    <p class="sidebar-footer">
+      Extend the JS catalogs to add 15+ items per category and scale as much as you like.
+    </p>
+  </aside>
+
+  <!-- MAIN CENTER -->
+  <main class="main">
+    <div class="main-header">
+      <div>
+        <h2 id="stepTitle">Choose CPU</h2>
+        <p id="stepSubtitle">
+          Start with the processor – platform & socket decide the rest.
+        </p>
+      </div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        <span id="buildStatusText">0 / 9 components selected</span>
+      </div>
+    </div>
+
+    <!-- Build Presets -->
+    <div class="presets-bar">
+      <span class="presets-label">Quick presets:</span>
+      <button class="preset-btn" data-preset="office-basic">Office / Study (₹40k)</button>
+      <button class="preset-btn" data-preset="1080p-gaming">1080p Gaming (₹70k)</button>
+      <button class="preset-btn" data-preset="1440p-gaming">1440p Ultra (₹1.2L)</button>
+      <button class="preset-btn" data-preset="creator-4k">4K Creator (₹2L)</button>
+    </div>
+
+    <div id="compatWarning" class="warning" style="display:none;"></div>
+
+    <div class="cards" id="cardsGrid"></div>
+
+    <div class="nav">
+      <button id="prevBtn">&larr; Back</button>
+      <button id="nextBtn" class="primary">Next component &rarr;</button>
+    </div>
+  </main>
+
+  <!-- RIGHT: 3D CASE + SUMMARY -->
+  <aside class="right">
+    <div class="case-wrap">
+      <div class="case-title">
+        <span>3D Case Preview</span>
+        <span class="case-progress" id="caseProgress">0% complete</span>
+      </div>
+
+      <div class="case-3d">
+        <div class="case-front">
+          <div class="case-glass">
+            <!-- RGB FANS -->
+            <div class="front-fan" data-slot="fans"></div>
+            <div class="top-fan" data-slot="fans"></div>
+
+            <!-- INTERNAL BLOCKS -->
+            <div class="mobo" data-slot="motherboard"></div>
+            <div class="cpu" data-slot="cpu"></div>
+            <div class="ram" data-slot="ram"></div>
+            <div class="ram2" data-slot="ram"></div>
+
+            <div class="gpu" data-slot="gpu">
+              <div class="gpu-fan"></div>
+              <div class="gpu-fan"></div>
+              <div class="gpu-fan"></div>
+            </div>
+
+            <div class="storage" data-slot="storage"></div>
+            <div class="psu" data-slot="psu"></div>
+            <div class="cooler-block" data-slot="cooler"></div>
+
+            <!-- LABELS -->
+            <div class="slot-label label-cpu">CPU</div>
+            <div class="slot-label label-gpu">GPU</div>
+            <div class="slot-label label-ram">RAM</div>
+            <div class="slot-label label-storage">SSD</div>
+            <div class="slot-label label-psu">PSU</div>
+            <div class="slot-label label-cooler">COOLER</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="summary-row"><strong>Total (approx.)</strong><span id="sumPrice">₹0</span></div>
+      <div class="summary-row"><span>Est. power draw</span><span id="sumPower">0 W</span></div>
+      <div class="summary-row"><span>PSU headroom</span><span id="sumHeadroom">–</span></div>
+      <div class="summary-row"><span>Platform</span><span id="sumPlatform">Not chosen</span></div>
+      <div class="summary-row"><span>RAM</span><span id="sumRam">Not chosen</span></div>
+      <div class="summary-row"><span>Storage</span><span id="sumStorage">Not chosen</span></div>
+      <div class="summary-row"><span>Cooling</span><span id="sumCooling">Not chosen</span></div>
+
+      <hr style="border:none;border-top:1px solid rgba(148,163,184,0.3);margin:6px 0;">
+
+      <div class="summary-row">
+        <strong>FPS Estimator</strong>
+        <span id="fpsSummaryGame">Cyberpunk 2077</span>
+      </div>
+
+      <div class="fps-controls">
+        <select id="fpsGameSelect">
+          <option value="cyberpunk">Cyberpunk 2077</option>
+          <option value="valorant">Valorant</option>
+          <option value="gta5">GTA V</option>
+          <option value="bg3">Baldur's Gate 3</option>
+        </select>
+        <select id="fpsResSelect">
+          <option value="1080p">1080p</option>
+          <option value="1440p">1440p</option>
+          <option value="4k">4K</option>
+        </select>
+        <button id="fpsEstimateBtn">Estimate FPS</button>
+      </div>
+
+      <div class="summary-row">
+        <span>Estimated FPS</span>
+        <span id="fpsResult">–</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Thermals</span>
+        <span id="thermalStatus">–</span>
+      </div>
+
+      <div class="summary-row">
+        <span>Noise</span>
+        <span id="noiseStatus">–</span>
+      </div>
+
+      <div id="psuBadge" class="badge">
+        <span class="badge-dot"></span>
+        <span id="psuBadgeText">Waiting for PSU selection...</span>
+      </div>
+      <p class="note">
+        Planning tool only. Always check dimensions, BIOS support, connectors, etc.
+      </p>
+    </div>
+  </aside>
+
+</div>
+
+<!-- JS: catalogs first, then lighting, then builder, then final boss -->
+<script src="js/catalog-cpu.js"></script>
+<script src="js/catalog-motherboard.js"></script>
+<script src="js/catalog-gpu.js"></script>
+<script src="js/catalog-ram.js"></script>
+<script src="js/catalog-storage.js"></script>
+<script src="js/catalog-psu.js"></script>
+<script src="js/catalog-case.js"></script>
+<script src="js/catalog-cooler.js"></script>
+<script src="js/catalog-fans.js"></script>
+<script src="js/lighting-engine.js"></script>
+<script src="js/builder-engine.js"></script>
+<script src="js/final-boss-engine.js"></script>
+</body>
+</html>
